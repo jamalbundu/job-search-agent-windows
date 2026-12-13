@@ -1,0 +1,277 @@
+filters:
+  and:
+    - file.inFolder("Roles")
+    - '!file.inFolder("Roles/Archive")'
+    - status != "closed"
+    - applied != true
+    - status != "applied"
+formulas:
+  Company: if(contact == true, "🤝 " + company, company)
+  Tier: if(tier == 1, "⭐ T1", if(tier == 2, "T2", if(tier == 3, "T3", if(tier == 4, "T4", "T5"))))
+  Day: if(posted, date(posted).format("YYYY-MM-DD"), date(first_seen).format("YYYY-MM-DD"))
+  PayMid: if(pay_low && pay_high, (number(pay_low) + number(pay_high)) / 2, 0)
+properties:
+  formula.Tier:
+    displayName: Tier
+  formula.Company:
+    displayName: Company
+  note.title:
+    displayName: Title
+  note.location:
+    displayName: Location
+  note.pay_display:
+    displayName: Pay
+  formula.Day:
+    displayName: Posted
+  note.link:
+    displayName: Link
+views:
+  - type: table
+    name: All roles
+    order:
+      - formula.Tier
+      - formula.Company
+      - title
+      - location
+      - pay_display
+      - formula.Day
+      - link
+    sort:
+      - property: formula.Day
+        direction: DESC
+      - property: formula.PayMid
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.Tier: 70
+      formula.Company: 170
+      note.title: 320
+      note.location: 200
+      note.pay_display: 190
+      formula.Day: 100
+      note.link: 260
+  - type: table
+    name: T1
+    filters:
+      and:
+        - tier == 1
+    order:
+      - formula.Tier
+      - formula.Company
+      - title
+      - location
+      - pay_display
+      - formula.Day
+      - link
+    sort:
+      - property: formula.Day
+        direction: DESC
+      - property: formula.PayMid
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.Tier: 70
+      formula.Company: 170
+      note.title: 320
+      note.location: 200
+      note.pay_display: 190
+      formula.Day: 100
+      note.link: 260
+  - type: table
+    name: T2
+    filters:
+      and:
+        - tier == 2
+    order:
+      - formula.Tier
+      - formula.Company
+      - title
+      - location
+      - pay_display
+      - formula.Day
+      - link
+    sort:
+      - property: formula.Day
+        direction: DESC
+      - property: formula.PayMid
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.Tier: 70
+      formula.Company: 170
+      note.title: 320
+      note.location: 200
+      note.pay_display: 190
+      formula.Day: 100
+      note.link: 260
+  - type: table
+    name: T3
+    filters:
+      and:
+        - tier == 3
+    order:
+      - formula.Tier
+      - formula.Company
+      - title
+      - location
+      - pay_display
+      - formula.Day
+      - link
+    sort:
+      - property: formula.Day
+        direction: DESC
+      - property: formula.PayMid
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.Tier: 70
+      formula.Company: 170
+      note.title: 320
+      note.location: 200
+      note.pay_display: 190
+      formula.Day: 100
+      note.link: 260
+  - type: table
+    name: T4
+    filters:
+      and:
+        - tier == 4
+    order:
+      - formula.Tier
+      - formula.Company
+      - title
+      - location
+      - pay_display
+      - formula.Day
+      - link
+    sort:
+      - property: formula.Day
+        direction: DESC
+      - property: formula.PayMid
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.Tier: 70
+      formula.Company: 170
+      note.title: 320
+      note.location: 200
+      note.pay_display: 190
+      formula.Day: 100
+      note.link: 260
+  - type: table
+    name: T5
+    filters:
+      and:
+        - tier == 5
+    order:
+      - formula.Tier
+      - formula.Company
+      - title
+      - location
+      - pay_display
+      - formula.Day
+      - link
+    sort:
+      - property: formula.Day
+        direction: DESC
+      - property: formula.PayMid
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.Tier: 70
+      formula.Company: 170
+      note.title: 320
+      note.location: 200
+      note.pay_display: 190
+      formula.Day: 100
+      note.link: 260
+  - type: table
+    name: Have a contact
+    filters:
+      and:
+        - contact == true
+    order:
+      - formula.Tier
+      - formula.Company
+      - title
+      - location
+      - pay_display
+      - formula.Day
+      - link
+    sort:
+      - property: formula.Day
+        direction: DESC
+      - property: formula.PayMid
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.Tier: 70
+      formula.Company: 170
+      note.title: 320
+      note.location: 200
+      note.pay_display: 190
+      formula.Day: 100
+      note.link: 260
+  - type: table
+    name: Last 24h
+    filters:
+      and:
+        - (now() - date(first_seen)).hours < 24
+    order:
+      - formula.Tier
+      - formula.Company
+      - title
+      - location
+      - pay_display
+      - formula.Day
+      - link
+    sort:
+      - property: formula.Day
+        direction: DESC
+      - property: formula.PayMid
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.Tier: 70
+      formula.Company: 170
+      note.title: 320
+      note.location: 200
+      note.pay_display: 190
+      formula.Day: 100
+      note.link: 260
+  - type: table
+    name: Not applied
+    filters:
+      and:
+        - applied != true
+    order:
+      - formula.Tier
+      - formula.Company
+      - title
+      - location
+      - pay_display
+      - formula.Day
+      - link
+    sort:
+      - property: formula.Day
+        direction: DESC
+      - property: formula.PayMid
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.Tier: 70
+      formula.Company: 170
+      note.title: 320
+      note.location: 200
+      note.pay_display: 190
+      formula.Day: 100
+      note.link: 260

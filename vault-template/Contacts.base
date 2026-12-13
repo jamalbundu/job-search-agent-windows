@@ -1,0 +1,104 @@
+filters:
+  and:
+    - file.inFolder("Contacts")
+formulas:
+  Stage: if(reply_status == "replied" || status == "replied", "🟢 Replied", if(status == "followup_drafted", "🟠 Follow-up drafted", if(status == "drafted", "📝 Draft ready", if(date_emailed, "🔵 Sent, waiting", "⚪ Not started"))))
+  Rank: if(reply_status == "replied" || status == "replied", 6, if(status == "followup_drafted", 5, if(status == "drafted", 4, if(date_emailed, 3, 1))))
+  Due: if(followup_due && followup_due <= today() && reply_status != "replied", "⏰ Follow up now", "")
+properties:
+  formula.Stage:
+    displayName: Stage
+  formula.Due:
+    displayName: Follow up?
+  file.name:
+    displayName: Name
+  note.company:
+    displayName: Company
+  note.title:
+    displayName: Title
+  note.contact_type:
+    displayName: Type
+  note.date_emailed:
+    displayName: Emailed
+  note.followup_due:
+    displayName: Follow-up
+  note.draft_account:
+    displayName: Draft in
+  note.sent_from:
+    displayName: Sent from
+views:
+  - type: table
+    name: All contacts
+    order:
+      - formula.Stage
+      - file.name
+      - company
+      - title
+      - contact_type
+      - date_emailed
+      - formula.Due
+    sort:
+      - property: formula.Rank
+        direction: DESC
+      - property: date_emailed
+        direction: DESC
+  - type: table
+    name: Drafts to review
+    filters:
+      or:
+        - status == "drafted"
+        - status == "followup_drafted"
+    order:
+      - formula.Stage
+      - file.name
+      - company
+      - title
+      - contact_type
+      - draft_account
+    sort:
+      - property: company
+        direction: ASC
+  - type: table
+    name: Sent, waiting
+    filters:
+      and:
+        - formula.Stage == "🔵 Sent, waiting"
+    order:
+      - file.name
+      - company
+      - title
+      - date_emailed
+      - followup_due
+      - formula.Due
+      - sent_from
+    sort:
+      - property: followup_due
+        direction: ASC
+  - type: table
+    name: Follow-ups due
+    filters:
+      and:
+        - followup_due <= today()
+        - reply_status != "replied"
+    order:
+      - file.name
+      - company
+      - title
+      - date_emailed
+      - followup_due
+      - sent_from
+    sort:
+      - property: followup_due
+        direction: ASC
+  - type: table
+    name: Replied
+    filters:
+      or:
+        - reply_status == "replied"
+        - status == "replied"
+    order:
+      - file.name
+      - company
+      - title
+      - date_emailed
+      - outcome

@@ -1,0 +1,81 @@
+filters:
+  and:
+    - file.inFolder("Applications")
+formulas:
+  Status: if(status == "accepted", "🟢 Accepted", if(status == "offer", "🟢 Offer", if(status == "interview", "🟩 Interview", if(status == "assessment", "🟡 Assessment", if(status == "applied", "🔵 Applied", if(status == "rejected", "🔴 Rejected", "⚪ " + status))))))
+  Rank: if(status == "accepted", 6, if(status == "offer", 5, if(status == "interview", 4, if(status == "assessment", 3, if(status == "applied", 2, if(status == "rejected", 1, 0))))))
+properties:
+  formula.Status:
+    displayName: Status
+  note.company:
+    displayName: Company
+  note.role:
+    displayName: Role
+  note.date_applied:
+    displayName: Applied
+  note.starred:
+    displayName: Star
+  file.name:
+    displayName: Open note
+views:
+  - type: table
+    name: Pipeline
+    order:
+      - formula.Status
+      - company
+      - role
+      - date_applied
+      - starred
+    sort:
+      - property: formula.Rank
+        direction: DESC
+      - property: starred
+        direction: DESC
+      - property: date_applied
+        direction: DESC
+    columnSize:
+      formula.Status: 130
+      note.company: 150
+      note.role: 360
+      note.date_applied: 100
+      note.starred: 60
+  - type: table
+    name: Active only
+    filters:
+      and:
+        - status != "rejected"
+    order:
+      - formula.Status
+      - company
+      - role
+      - date_applied
+      - starred
+    sort:
+      - property: formula.Rank
+        direction: DESC
+      - property: starred
+        direction: DESC
+      - property: date_applied
+        direction: DESC
+    columnSize:
+      formula.Status: 130
+      note.company: 150
+      note.role: 360
+      note.date_applied: 100
+      note.starred: 60
+  - type: kanban
+    name: Board (drag to change status)
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - accepted
+      - offer
+      - interview
+      - assessment
+      - applied
+      - rejected
+    order:
+      - company
+      - role
+      - date_applied
